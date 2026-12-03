@@ -15,12 +15,12 @@
       "description": "North America"
     },
     {
-      "url": "https://api-sa.seatsio.net",
-      "description": "South America"
-    },
-    {
       "url": "https://api-oc.seatsio.net",
       "description": "Oceania"
+    },
+    {
+      "url": "https://api-sa.seatsio.net",
+      "description": "South America"
     }
   ],
   "tags": [
@@ -2359,7 +2359,7 @@
                     "additionalProperties": {
                       "type": "string"
                     },
-                    "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. An object has at most one price modifier, independent of its category."
+                    "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. An object has at most one price modifier, independent of its category. Use NO_PRICE_MODIFIER as the key to give an object no price modifier for this event, also when its season gives it one."
                   },
                   "channels": {
                     "type": "array",
@@ -3338,7 +3338,7 @@
                           "additionalProperties": {
                             "type": "string"
                           },
-                          "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. An object has at most one price modifier, independent of its category."
+                          "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. An object has at most one price modifier, independent of its category. Use NO_PRICE_MODIFIER as the key to give an object no price modifier for this event, also when its season gives it one."
                         },
                         "channels": {
                           "type": "array",
@@ -7156,7 +7156,7 @@
                     "additionalProperties": {
                       "type": "string"
                     },
-                    "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. Pass an empty map or null to remove all price modifier assignments."
+                    "description": "A map of object label to price modifier key, assigning objects to price modifiers for this event. Pass an empty map or null to remove all price modifier assignments. Use NO_PRICE_MODIFIER as the key to give an object no price modifier for this event, also when its season gives it one."
                   },
                   "isInThePast": {
                     "type": "boolean",
@@ -7611,6 +7611,13 @@
                           "type": "string"
                         },
                         "description": "Restrict the selection to objects in one of these categories."
+                      },
+                      "priceModifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Restrict the selection to objects with one of these price modifiers. Combined with categories, objects must match both."
                       },
                       "zone": {
                         "type": "string",
@@ -8137,6 +8144,13 @@
                           "type": "string"
                         },
                         "description": "Restrict the selection to objects in one of these categories."
+                      },
+                      "priceModifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Restrict the selection to objects with one of these price modifiers. Combined with categories, objects must match both."
                       },
                       "zone": {
                         "type": "string",
@@ -8814,6 +8828,13 @@
                           "type": "string"
                         },
                         "description": "Restrict the selection to objects in one of these categories."
+                      },
+                      "priceModifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Restrict the selection to objects with one of these price modifiers. Combined with categories, objects must match both."
                       },
                       "zone": {
                         "type": "string",
@@ -10087,6 +10108,12 @@
                           "type": "string"
                         }
                       },
+                      "priceModifiers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
                       "zone": {
                         "type": "string"
                       },
@@ -10597,6 +10624,12 @@
                         "type": "integer"
                       },
                       "categories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "priceModifiers": {
                         "type": "array",
                         "items": {
                           "type": "string"
@@ -19435,6 +19468,731 @@
         "responses": {
           "200": {
             "description": "The objects of the event that belong to the given order ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "channel": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labels": {
+                          "type": "object",
+                          "properties": {
+                            "own": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "entrance": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "section": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "ids": {
+                          "type": "object",
+                          "properties": {
+                            "own": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "string"
+                            },
+                            "section": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "objectType": {
+                          "type": "string"
+                        },
+                        "forSale": {
+                          "type": "boolean"
+                        },
+                        "isSelectable": {
+                          "type": "boolean"
+                        },
+                        "isAvailable": {
+                          "type": "boolean"
+                        },
+                        "availabilityReason": {
+                          "type": "string"
+                        },
+                        "uuid": {
+                          "type": "string"
+                        },
+                        "entrance": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "categoryKey": {
+                          "type": "string"
+                        },
+                        "categoryLabel": {
+                          "type": "string"
+                        },
+                        "priceModifierKey": {
+                          "type": "string"
+                        },
+                        "priceModifierName": {
+                          "type": "string"
+                        },
+                        "capacity": {
+                          "type": "integer"
+                        },
+                        "numBooked": {
+                          "type": "integer"
+                        },
+                        "numFree": {
+                          "type": "integer"
+                        },
+                        "numHeld": {
+                          "type": "integer"
+                        },
+                        "numNotForSale": {
+                          "type": "integer"
+                        },
+                        "bookAsAWhole": {
+                          "type": "boolean"
+                        },
+                        "variableOccupancy": {
+                          "type": "boolean"
+                        },
+                        "minOccupancy": {
+                          "type": "integer"
+                        },
+                        "maxOccupancy": {
+                          "type": "integer"
+                        },
+                        "extraData": {
+                          "type": "object",
+                          "properties": {
+                            "extraData": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "orderId": {
+                          "type": "string"
+                        },
+                        "ticketType": {
+                          "type": "string"
+                        },
+                        "holdToken": {
+                          "type": "string"
+                        },
+                        "section": {
+                          "type": "string"
+                        },
+                        "isAccessible": {
+                          "type": "boolean"
+                        },
+                        "isCompanionSeat": {
+                          "type": "boolean"
+                        },
+                        "hasLiftUpArmrests": {
+                          "type": "boolean"
+                        },
+                        "isHearingImpaired": {
+                          "type": "boolean"
+                        },
+                        "isSemiAmbulatorySeat": {
+                          "type": "boolean"
+                        },
+                        "hasSignLanguageInterpretation": {
+                          "type": "boolean"
+                        },
+                        "hasCartServices": {
+                          "type": "boolean"
+                        },
+                        "isPlusSize": {
+                          "type": "boolean"
+                        },
+                        "hasRestrictedView": {
+                          "type": "boolean"
+                        },
+                        "isDisabledBySocialDistancing": {
+                          "type": "boolean"
+                        },
+                        "leftNeighbour": {
+                          "type": "string"
+                        },
+                        "rightNeighbour": {
+                          "type": "string"
+                        },
+                        "displayedObjectType": {
+                          "type": "string"
+                        },
+                        "parentDisplayedObjectType": {
+                          "type": "string"
+                        },
+                        "distanceToFocalPoint": {
+                          "type": "number"
+                        },
+                        "holds": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {}
+                              }
+                            }
+                          }
+                        },
+                        "numSeats": {
+                          "type": "integer"
+                        },
+                        "isSeasonStatusOverridden": {
+                          "type": "boolean"
+                        },
+                        "seasonStatusOverriddenQuantity": {
+                          "type": "integer"
+                        },
+                        "seasonStatusOverriddenQuantities": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        },
+                        "floor": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "zone": {
+                          "type": "string"
+                        },
+                        "resaleListingId": {
+                          "type": "string"
+                        },
+                        "previousStatus": {
+                          "type": "string"
+                        },
+                        "areaType": {
+                          "type": "string"
+                        },
+                        "tableType": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/reports/events/{eventKey}/byPriceModifier": {
+      "get": {
+        "operationId": "get-reports-events-eventKey-byPriceModifier",
+        "summary": "Report on objects by price modifier",
+        "description": "Retrieves the objects of the event, grouped by price modifier.",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [
+          {
+            "name": "eventKey",
+            "in": "path",
+            "required": true,
+            "description": "The key of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonBookingsPropagated",
+            "in": "query",
+            "required": false,
+            "description": "Whether bookings made through a season should be propagated down to this event when computing the report.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The objects of the event, grouped by price modifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "channel": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "labels": {
+                          "type": "object",
+                          "properties": {
+                            "own": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "parent": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "entrance": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "section": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "ids": {
+                          "type": "object",
+                          "properties": {
+                            "own": {
+                              "type": "string"
+                            },
+                            "parent": {
+                              "type": "string"
+                            },
+                            "section": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "objectType": {
+                          "type": "string"
+                        },
+                        "forSale": {
+                          "type": "boolean"
+                        },
+                        "isSelectable": {
+                          "type": "boolean"
+                        },
+                        "isAvailable": {
+                          "type": "boolean"
+                        },
+                        "availabilityReason": {
+                          "type": "string"
+                        },
+                        "uuid": {
+                          "type": "string"
+                        },
+                        "entrance": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "categoryKey": {
+                          "type": "string"
+                        },
+                        "categoryLabel": {
+                          "type": "string"
+                        },
+                        "priceModifierKey": {
+                          "type": "string"
+                        },
+                        "priceModifierName": {
+                          "type": "string"
+                        },
+                        "capacity": {
+                          "type": "integer"
+                        },
+                        "numBooked": {
+                          "type": "integer"
+                        },
+                        "numFree": {
+                          "type": "integer"
+                        },
+                        "numHeld": {
+                          "type": "integer"
+                        },
+                        "numNotForSale": {
+                          "type": "integer"
+                        },
+                        "bookAsAWhole": {
+                          "type": "boolean"
+                        },
+                        "variableOccupancy": {
+                          "type": "boolean"
+                        },
+                        "minOccupancy": {
+                          "type": "integer"
+                        },
+                        "maxOccupancy": {
+                          "type": "integer"
+                        },
+                        "extraData": {
+                          "type": "object",
+                          "properties": {
+                            "extraData": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "orderId": {
+                          "type": "string"
+                        },
+                        "ticketType": {
+                          "type": "string"
+                        },
+                        "holdToken": {
+                          "type": "string"
+                        },
+                        "section": {
+                          "type": "string"
+                        },
+                        "isAccessible": {
+                          "type": "boolean"
+                        },
+                        "isCompanionSeat": {
+                          "type": "boolean"
+                        },
+                        "hasLiftUpArmrests": {
+                          "type": "boolean"
+                        },
+                        "isHearingImpaired": {
+                          "type": "boolean"
+                        },
+                        "isSemiAmbulatorySeat": {
+                          "type": "boolean"
+                        },
+                        "hasSignLanguageInterpretation": {
+                          "type": "boolean"
+                        },
+                        "hasCartServices": {
+                          "type": "boolean"
+                        },
+                        "isPlusSize": {
+                          "type": "boolean"
+                        },
+                        "hasRestrictedView": {
+                          "type": "boolean"
+                        },
+                        "isDisabledBySocialDistancing": {
+                          "type": "boolean"
+                        },
+                        "leftNeighbour": {
+                          "type": "string"
+                        },
+                        "rightNeighbour": {
+                          "type": "string"
+                        },
+                        "displayedObjectType": {
+                          "type": "string"
+                        },
+                        "parentDisplayedObjectType": {
+                          "type": "string"
+                        },
+                        "distanceToFocalPoint": {
+                          "type": "number"
+                        },
+                        "holds": {
+                          "type": "object",
+                          "properties": {
+                            "members": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {}
+                              }
+                            }
+                          }
+                        },
+                        "numSeats": {
+                          "type": "integer"
+                        },
+                        "isSeasonStatusOverridden": {
+                          "type": "boolean"
+                        },
+                        "seasonStatusOverriddenQuantity": {
+                          "type": "integer"
+                        },
+                        "seasonStatusOverriddenQuantities": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        },
+                        "floor": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "displayName": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "zone": {
+                          "type": "string"
+                        },
+                        "resaleListingId": {
+                          "type": "string"
+                        },
+                        "previousStatus": {
+                          "type": "string"
+                        },
+                        "areaType": {
+                          "type": "string"
+                        },
+                        "tableType": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/reports/events/{eventKey}/byPriceModifier/summary": {
+      "get": {
+        "operationId": "get-reports-events-eventKey-byPriceModifier-summary",
+        "summary": "Summarize object counts by price modifier",
+        "description": "Retrieves a summary of object counts for the event, grouped by price modifier.",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [
+          {
+            "name": "eventKey",
+            "in": "path",
+            "required": true,
+            "description": "The key of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonBookingsPropagated",
+            "in": "query",
+            "required": false,
+            "description": "Whether bookings made through a season should be propagated down to this event when computing the report.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Object counts for the event, grouped by price modifier.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/reports/events/{eventKey}/byPriceModifier/summary/deep": {
+      "get": {
+        "operationId": "get-reports-events-eventKey-byPriceModifier-summary-deep",
+        "summary": "Summarize object counts by price modifier in depth",
+        "description": "Retrieves a summary of object counts for the event grouped by price modifier, with each group's objects broken down further by every other report dimension.",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [
+          {
+            "name": "eventKey",
+            "in": "path",
+            "required": true,
+            "description": "The key of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonBookingsPropagated",
+            "in": "query",
+            "required": false,
+            "description": "Whether bookings made through a season should be propagated down to this event when computing the report.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Object counts for the event, grouped by price modifier and broken down further by every other report dimension.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "basicAuth": []
+          }
+        ]
+      }
+    },
+    "/reports/events/{eventKey}/byPriceModifier/{priceModifierKey}": {
+      "get": {
+        "operationId": "get-reports-events-eventKey-byPriceModifier-priceModifierKey",
+        "summary": "Report on objects with a price modifier",
+        "description": "Retrieves the objects of the event that have the given price modifier. Use NO_PRICE_MODIFIER for objects without one.",
+        "tags": [
+          "reports"
+        ],
+        "parameters": [
+          {
+            "name": "eventKey",
+            "in": "path",
+            "required": true,
+            "description": "The key of the event.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "priceModifierKey",
+            "in": "path",
+            "required": true,
+            "description": "The key of the price modifier to filter objects by.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonBookingsPropagated",
+            "in": "query",
+            "required": false,
+            "description": "Whether bookings made through a season should be propagated down to this event when computing the report.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The objects of the event that have the given price modifier.",
             "content": {
               "application/json": {
                 "schema": {
