@@ -26784,6 +26784,9 @@
                         "channelAreaPlacesEnabled": {
                           "type": "boolean"
                         },
+                        "priceModifiersEnabled": {
+                          "type": "boolean"
+                        },
                         "canUseBringYourOwnBackend": {
                           "type": "boolean"
                         },
@@ -26828,6 +26831,9 @@
                           "type": "boolean"
                         },
                         "channelAreaPlacesEnabled": {
+                          "type": "boolean"
+                        },
+                        "priceModifiersEnabled": {
                           "type": "boolean"
                         },
                         "statusChangeWebhooksEnabled": {
@@ -27332,6 +27338,9 @@
                         "channelAreaPlacesEnabled": {
                           "type": "boolean"
                         },
+                        "priceModifiersEnabled": {
+                          "type": "boolean"
+                        },
                         "canUseBringYourOwnBackend": {
                           "type": "boolean"
                         },
@@ -27376,6 +27385,9 @@
                           "type": "boolean"
                         },
                         "channelAreaPlacesEnabled": {
+                          "type": "boolean"
+                        },
+                        "priceModifiersEnabled": {
                           "type": "boolean"
                         },
                         "statusChangeWebhooksEnabled": {
