@@ -26754,6 +26754,9 @@
                         "webhooksEnabled": {
                           "type": "boolean"
                         },
+                        "statusChangeWebhooksEnabled": {
+                          "type": "boolean"
+                        },
                         "openLatestDrawingByDefaultInDesigner": {
                           "type": "boolean"
                         },
@@ -26802,6 +26805,7 @@
                         "allowPublicHoldTokenCreation",
                         "allowRenderingOnLocalhost",
                         "webhooksEnabled",
+                        "statusChangeWebhooksEnabled",
                         "openLatestDrawingByDefaultInDesigner",
                         "canUseRaceTracks",
                         "canUseReferenceChartScanner",
@@ -26824,6 +26828,9 @@
                           "type": "boolean"
                         },
                         "channelAreaPlacesEnabled": {
+                          "type": "boolean"
+                        },
+                        "statusChangeWebhooksEnabled": {
                           "type": "boolean"
                         },
                         "enabledFeatureFlags": {
@@ -27295,6 +27302,9 @@
                         "webhooksEnabled": {
                           "type": "boolean"
                         },
+                        "statusChangeWebhooksEnabled": {
+                          "type": "boolean"
+                        },
                         "openLatestDrawingByDefaultInDesigner": {
                           "type": "boolean"
                         },
@@ -27343,6 +27353,7 @@
                         "allowPublicHoldTokenCreation",
                         "allowRenderingOnLocalhost",
                         "webhooksEnabled",
+                        "statusChangeWebhooksEnabled",
                         "openLatestDrawingByDefaultInDesigner",
                         "canUseRaceTracks",
                         "canUseReferenceChartScanner",
@@ -27365,6 +27376,9 @@
                           "type": "boolean"
                         },
                         "channelAreaPlacesEnabled": {
+                          "type": "boolean"
+                        },
+                        "statusChangeWebhooksEnabled": {
                           "type": "boolean"
                         },
                         "enabledFeatureFlags": {
